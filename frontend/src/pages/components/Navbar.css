@@ -1,0 +1,92 @@
+/* === NAVBAR BASE === */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1f1f1f;
+  padding: 10px 20px;
+  color: white;
+}
+
+/* Menu tetap sama */
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+.navbar-menu li a {
+  color: #ddd;
+  text-decoration: none;
+}
+.navbar-menu li a:hover {
+  color: #fff;
+}
+
+/* === RIGHT SIDE === */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* === TOGGLE === */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.toggle-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.toggle-switch {
+  width: 50px;
+  height: 24px;
+  background: #888;
+  border-radius: 20px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.toggle-switch.manual {
+  background: #4caf50;
+}
+
+.toggle-circle {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.3s;
+}
+
+.toggle-switch.manual .toggle-circle {
+  transform: translateX(26px);
+}
+
+/* === PROFILE === */
+.profile-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.profile-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.profile-name {
+  color: #ddd;
+  font-size: 14px;
+  font-weight: 500;
+}
