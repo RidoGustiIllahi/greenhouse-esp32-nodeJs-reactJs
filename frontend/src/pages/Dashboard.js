@@ -175,6 +175,28 @@ function Dashboard() {
       .catch(err => console.log("ERR FETCH:", err));
   };
 
+  const submitTemp = () => {
+    axios.post("http://localhost:3001/threshold_temperature", { value: inputTemp, changedBy: 1 })
+      .then(() => setThresholdTemp(inputTemp))
+      .catch(err => console.error(err));
+  };
+
+  const submitLux = () => {
+    axios.post("http://localhost:3001/threshold_lux", { value: inputLux, changedBy: 1 })
+      .then(() => setThresholdLux(inputLux))
+      .catch(err => console.error(err));
+  };
+
+  const submitMoisture = () => {
+    axios.post("http://localhost:3001/threshold_moisture", { value: inputMoisture, changedBy: 1 })
+      .then(() => setThresholdMoisture(inputMoisture))
+      .catch(err => console.error(err));
+  };
+
+  const [inputTemp, setInputTemp] = useState("");
+  const [inputLux, setInputLux] = useState("");
+  const [inputMoisture, setInputMoisture] = useState("");
+
   const isCheckedSystem = systemMode === 'auto';
   const labelTextSystem = systemMode === 'auto' ? 'Mode Otomatis (Auto)' : 'Mode Manual (Manual)';
 
@@ -438,6 +460,21 @@ function Dashboard() {
           <p style={{ fontSize: "22px", fontWeight: "bold" }}>
             {thresholdTemp ?? "loading..."} °C
           </p>
+
+          <input
+            type="number"
+            placeholder="Input new threshold"
+            disabled={isCheckedSystem}
+            value={inputTemp}
+            onChange={(e) => setInputTemp(e.target.value)}
+          />
+
+          <button
+            onClick={submitTemp}
+            disabled={isCheckedSystem}
+          >
+            Submit
+          </button>
         </div>
 
         <div style={{
@@ -452,6 +489,21 @@ function Dashboard() {
           <p style={{ fontSize: "22px", fontWeight: "bold" }}>
             {thresholdLux ?? "loading..."} lux
           </p>
+
+          <input
+            type="number"
+            placeholder="Input new threshold"
+            disabled={isCheckedSystem}
+            value={inputLux}
+            onChange={(e) => setInputLux(e.target.value)}
+          />
+
+          <button
+            onClick={submitLux}
+            disabled={isCheckedSystem}
+          >
+            Submit
+          </button>
         </div>
 
         <div style={{
@@ -466,6 +518,21 @@ function Dashboard() {
           <p style={{ fontSize: "22px", fontWeight: "bold" }}>
             {thresholdMoisture ?? "loading..."} %
           </p>
+
+          <input
+            type="number"
+            placeholder="Input new threshold"
+            disabled={isCheckedSystem}
+            value={inputMoisture}
+            onChange={(e) => setInputMoisture(e.target.value)}
+          />
+
+          <button
+            onClick={submitMoisture}
+            disabled={isCheckedSystem}
+          >
+            Submit
+          </button>
         </div>
 
       </div>
